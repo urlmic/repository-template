@@ -29,9 +29,31 @@ Implemented on [main at de7680e](https://github.com/urlmic/repository-template/t
 
 Acceptance criteria: minimal core present, actual internal references resolve, no fake checks or duplicate global rules, optional documents absent until needed, existing projects not overwritten. Static review only; real adoption remains M2. GitHub template flag was disabled when inspected; repository admin must enable it in Settings > General > Template repository. No settings mutation capability available in the connected tool.
 
-## M2 — Pilot adoption (planned)
+## M2 — Pilot adoption (2026-12-09)
 
-Proposed pilots: seal-datasheet (software with existing pnpm checks and no root AGENTS) and knowledge-wiki (non-build with strong existing AGENTS). Work through independent PRs: identify existing authority, selectively map common core, retain local semantics, document actual checks, avoid mandatory empty files, no unrelated migrations. Verify paths and commands that apply, and assess whether review/commit/pr can discover sufficient project rules without extra prompts. Record practical friction and any unsupported assumptions. No actual adoption or live agent trial has occurred.
+Status: both pilot changes implemented on separate branches and submitted as open PRs; static acceptance checks passed. Adoption on main and live use remain unverified.
+
+- [seal-datasheet PR #1](https://github.com/urlmic/seal-datasheet/pull/1), source `e89c37b1f6d792bf5cff3fb80765b173f924b235`, base `0087127a3b518a2b006acb244c4384749589f56e`: added project-specific AGENTS, CONTRIBUTING and PR template; linked from README. Existing DECISIONS, ROADMAP, source code, lockfile, pnpm scripts and CI unchanged. CONTRIBUTING exposes native pnpm check, test, build and test:e2e rather than adding mise wrappers. The actual workflow runs on main pushes and manual dispatch, not automatically on PRs. Existing decision log includes different statuses and partial supersession; forced ADR migration would add risk without solving a demonstrated problem.
+- [knowledge-wiki PR #6](https://github.com/urlmic/knowledge-wiki/pull/6), source `466fc71f3bab484519fda15043ff6e3ea672e69e`, base `885c9237668cfb64cdba12488a375a97f94a7139`: added German CONTRIBUTING and PR template and linked from README and AGENTS. Original AGENTS content is unchanged apart from the new pointer. Existing concepts, decisions and source directories retain their authority; no redundant glossary or ADR directory, no build or runtime requirements.
+
+### Observed static acceptance
+
+- Both compare results contain only the four intended Markdown paths. No application, test, CI, toolchain or wiki content changes.
+- Checked all 25 relative Markdown link occurrences in README, AGENTS and CONTRIBUTING for each pilot against its proposed Git tree: all 50 target paths exist. This is path validation, not anchor or semantic validation.
+- Confirmed the four documented pnpm script definitions against package.json. Commands were not executed; no current application test result claimed for this documentation change.
+- Confirmed exact preservation of the old wiki AGENTS body after subtracting the new CONTRIBUTING pointer.
+- Manual discoverability walkthrough: review can follow local constraints and actual evidence sources; commit can find scope and applicable checks; PR can find local template, verification and integration expectations. This is author inspection, not an observed prompt or agent run.
+
+### Friction and candidate improvements for M3
+
+1. Standardize responsibility rather than exact names. Wiki already has concept and decision directories; datasheet has a decision log with meaningful status history. Retain these rather than create parallel authorities. Individual ADRs remain the preferred default for new projects.
+2. Native commands are sufficient. A generic task facade is optional and should not be introduced solely for naming consistency.
+3. Distinguish the applicable change checks from full application checks and actual CI triggers; the word CI does not establish a PR gate.
+4. README and AGENTS should link to CONTRIBUTING; a short project-specific AGENTS is useful even without global instructions. Existing rules need not be relocated wholesale.
+5. The template's editor and ignore defaults are initial-project conveniences, not retroactive mandatory changes. Neither was imposed in these pilots.
+6. Existing project documentation language is part of local convention. Localize the core where appropriate rather than force English on the German wiki.
+
+Remaining M2 evidence: merge/review decisions by the owner; observe actual review/commit/pr use against the adopted files with revision-specific traces. Do not equate static compatibility with proven improvement. No branch protection audit or live Pi evaluation performed. Main branches and template scaffold remain unchanged by this pilot. No additional framework, generator or automatic sync needed on the available evidence.
 
 ## M3 — Evidence-based consolidation (planned)
 
